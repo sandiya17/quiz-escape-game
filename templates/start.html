@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Escape Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="start-page">
+    <div class="start-box">
+        <h1>Quiz Escape Game</h1>
+        <p>Select Difficulty</p>
+        <div class="btn-group">
+            <button onclick="startGame('easy')">Easy</button>
+            <button onclick="startGame('medium')">Medium</button>
+            <button onclick="startGame('hard')">Hard</button>
+        </div>
+    </div>
+
+    <script>
+        function startGame(level) {
+            window.location.href = "/start/" + level;
+        }
+    </script>
+</body>
+</html>

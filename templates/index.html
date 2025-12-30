@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Escape Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            transition: background 0.5s;
+        }
+
+        /* START PAGE BOX */
+        .start-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .btn-group button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+        }
+
+        .btn-group button:hover {
+            background-color: #ddd;
+        }
+
+        /* GAME BOX */
+        .game-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 400px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 60%;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+{% if not question %}
+    <!-- START PAGE -->
+    <div class="start-box">
+        <h1>Quiz Escape Game</h1>
+        <p>Select Difficulty</p>
+        <div class="btn-group">
+            <button data-bg="/static/difficulty/easy1.jpg" onclick="startGame('easy')">Easy</button>
+            <button data-bg="/static/difficulty/medium1.jpg" onclick="startGame('medium')">Medium</button>
+            <button data-bg="/static/difficulty/hard1.jpg" onclick="startGame('hard')">Hard</button>
+
+        </div>
+    </div>
+
+    <script>
+        function startGame(level) {
+        // Navigate to game page
+            window.location.href = "/start/" + level;
+    }
+
+    // Make sure DOM is loaded before running this
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn-group button');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseover', function() {
+                    document.body.style.backgroundImage = `url('${this.dataset.bg}')`;
+                });
+                btn.addEventListener('mouseout', function() {
+                    document.body.style.backgroundImage = "url('/static/backgrounds/background.jpg')";
+                });
+            });
+        });
+    </script>
+
+{% else %}
+    <!-- GAME PAGE -->
+    <div class="game-box">
+        <h2>Level: {{ level }}</h2>
+        <p><strong>Question:</strong> {{ question }}</p>
+        <p><strong>Word:</strong> {{ word }}</p>
+        <p><strong>Attempts Left:</strong> {{ attempts }}</p>
+
+        {% if attempts > 0 %}
+        <form method="POST">
+            <input type="text" name="guess" maxlength="1" autofocus required
+                   onkeypress="if(event.key==='Enter'){this.form.submit();}">
+            <button type="submit">Guess</button>
+        </form>
+        {% endif %}
+
+        <p>{{ message }}</p>
+
+        {% if attempts == 0 or message.startswith("🏆") %}
+        <a href="/"><button>Restart Game</button></a>
+        {% endif %}
+    </div>
+
+    <script src="/static/confetti.js"></script>
+    <script>
+        if ("{{ message }}".includes("🎉 Correct!")) {
+            runConfetti();
+        }
+    </script>
+{% endif %}
+
+</body>
+</html>
